@@ -1,0 +1,4 @@
+-- Rollback Master Seed Data (preserves schema)
+BEGIN;
+TRUNCATE TABLE seva_spotlights, business_seva_partners, tax_receipts, need_pledges, temple_need_sets, temple_needs, patron_wishlist_pins, patron_profiles, sponsorship_date_bookings, donations, recurring_subscriptions, capital_sponsorship_items, donation_tiers, funds, facility_bookings, facility_spaces, program_enrollments, programs, puja_bookings, puja_samagri_items, puja_services, event_rsvps, event_sponsorship_packages, event_schedule_items, events, panchang_days, media_gallery_items, daily_darshan_posts, virtual_offerings, live_streams, darshan_schedules, aarti_stotras, deities, family_tithis, family_members, families, ticker_announcements, navigation_items, site_settings, ui_translations, entity_translations, user_roles, users, locales CASCADE;
+COMMIT;

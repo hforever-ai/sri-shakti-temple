@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  /* Authentic Sri Shakti Temple Brand Palette (Preserved 100%) */
+  --night: #1E0404;
+  --crimson: #BE1820;
+  --crimson-dk: #8C0F16;
+  --saffron: #D07018;
+  --saffron-lt: #EA9838;
+  --gold-b: #ECC030;
+  --gold-pale: #F7E092;
+  --purple: #601888;
+  --purple-dk: #450F63;
+  --cream: #FFF8F0;
+  --cream-warm: #FEF1DC;
+  --surface: #FFFFFF;
+  --text: #1A0606;
+  --text-muted: #5C3A3A;
+  --border-gold: rgba(208, 112, 24, 0.25);
+
+  /* Semantic Status Colors */
+  --status-open: #166534;
+  --status-open-bg: #DCFCE7;
+  --status-pledged: #92400E;
+  --status-pledged-bg: #FEF3C7;
+  --status-need: #991B1B;
+  --status-need-bg: #FEE2E2;
+
+  /* Reading / Typography Rhythm */
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", serif;
+  --leading-base: 1.55;
+  --text-scale: 1;
+}
+
+html[data-reading-profile="elder-darshan"] {
+  --text-scale: 1.18;
+  font-size: 18px;
+}
+
+html[data-script="indic"] {
+  --leading-base: 1.72;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: var(--leading-base);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* W3C ILREQ Indic Script Legibility Guardrail */
+[lang="hi"],
+[lang="gu"],
+[lang="te"],
+[lang="pa"],
+[lang="mr"],
+[lang="bn"],
+[lang="ta"],
+.font-devanagari {
+  font-family: var(--font-devanagari), var(--font-sans);
+  letter-spacing: normal !important;
+  line-height: 1.72;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Band 0 Smooth Ticker Animation (respects reduced motion) */
+@keyframes sst-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.sst-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: sst-marquee 42s linear infinite;
+}
+
+.sst-ticker-wrap:hover .sst-ticker-track,
+.sst-ticker-wrap:focus-within .sst-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sst-ticker-track {
+    animation: none;
+  }
+}
+
+/* Accessible >= 44px hit targets */
+.tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Subtle Temple Mandala Surface Border */
+.card-sacred {
+  background: var(--surface);
+  border: 1px solid var(--border-gold);
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(30, 4, 4, 0.04);
+}

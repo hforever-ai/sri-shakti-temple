@@ -1,0 +1,16 @@
+{
+  "_replaceable_notes": "All operational limits, cookie names, domain constants, and locale metadata loaded declaratively without code hardcoding.",
+  "appName": "Sri Shakti Temple",
+  "siteDomain": "https://shakti.aarambhax.net",
+  "defaultLocale": "en",
+  "localeCookieName": "sst_locale",
+  "readingProfileCookieName": "sst_reading_profile",
+  "sessionCookieName": "sst_session",
+  "templeTimezone": "America/Chicago",
+  "defaultPoolMax": 12,
+  "sessionTtlDays": 7,
+  "patronUnlockThresholdCents": 100000,
+  "needGraceHoldHours": 48,
+  "allowedPaymentMethodsDemo": ["STRIPE_CARD", "APPLE_GOOGLE_PAY", "ZELLE", "ZEFFY", "CHECK", "DEMO_SIMULATED"],
+  "supportedLocales": ["en", "hi", "gu", "te", "pa", "mr", "bn", "ta"]
+}
