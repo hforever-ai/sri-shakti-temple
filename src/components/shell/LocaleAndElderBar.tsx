@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Download, Globe, Type } from "lucide-react";
 import type { ReadingProfile, SupportedLocale } from "@/lib/i18n";
 import type { LocaleOption } from "@/modules/core-cms/models/core.model";
 
@@ -63,44 +62,39 @@ export function LocaleAndElderBar({ locale, readingProfile, locales }: Props) {
         <button
           type="button"
           onClick={handleInstallPwa}
-          className="inline-flex items-center gap-1 rounded-full bg-[var(--gold-b)] px-2.5 py-1 text-xs font-semibold text-[var(--night)] hover:bg-[var(--gold-pale)] transition"
+          className="px-2.5 py-1 text-xs font-semibold uppercase tracking-wider bg-[var(--gold-b)] text-[var(--night)] cursor-pointer"
           aria-label="Install Temple App"
         >
-          <Download className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">App</span>
+          Install App
         </button>
       )}
 
-      <label className="inline-flex items-center gap-1 rounded-full border border-[var(--gold-b)]/40 bg-[#2E0909] px-2 py-1 text-xs text-[var(--gold-pale)]">
-        <Globe className="h-3.5 w-3.5 text-[var(--gold-b)]" aria-hidden="true" />
-        <select
-          aria-label="Select Language"
-          disabled={busy}
-          value={locale}
-          onChange={(e) => updatePreference({ locale: e.target.value as SupportedLocale })}
-          className="bg-transparent text-xs font-medium text-[var(--cream)] focus:outline-none cursor-pointer"
-        >
-          {locales.map((loc) => (
-            <option key={loc.code} value={loc.code} className="bg-[var(--night)] text-[var(--cream)]">
-              {loc.native_label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <select
+        aria-label="Select Language"
+        disabled={busy}
+        value={locale}
+        onChange={(e) => updatePreference({ locale: e.target.value as SupportedLocale })}
+        className="lang-btn"
+      >
+        {locales.map((loc) => (
+          <option key={loc.code} value={loc.code} className="bg-[var(--night)] text-[var(--cream)]">
+            {loc.native_label}
+          </option>
+        ))}
+      </select>
 
       <button
         type="button"
         disabled={busy}
         onClick={() => updatePreference({ readingProfile: nextProfile })}
         title={readingProfile === "elder-darshan" ? "Switch to Standard Text Size" : "Elder Darshan Large Print Mode"}
-        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+        className={`lang-btn ${
           readingProfile === "elder-darshan"
-            ? "border-[var(--gold-b)] bg-[var(--gold-b)] text-[var(--night)]"
-            : "border-[var(--gold-b)]/40 bg-[#2E0909] text-[var(--gold-pale)] hover:border-[var(--gold-b)]"
+            ? "!bg-[var(--gold-b)] !text-[var(--night)] font-semibold"
+            : ""
         }`}
       >
-        <Type className="h-3.5 w-3.5" />
-        <span>AA</span>
+        अ / AA
       </button>
     </div>
   );

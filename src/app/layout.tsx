@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Serif_Devanagari, Playfair_Display, Poppins } from "next/font/google";
+import { Mukta, Noto_Serif_Devanagari, Playfair_Display, Poppins } from "next/font/google";
 import { getRequestLocaleAndProfile, getUiDictionary, isIndicLocale } from "@/lib/i18n";
 import { getShellChromeData } from "@/modules/core-cms/services/core.service";
 import { SiteShellChrome } from "@/components/shell/SiteShellChrome";
@@ -7,14 +7,15 @@ import "./globals.css";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "700", "900"],
+  style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
 });
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600"],
   variable: "--font-poppins",
   display: "swap",
 });
@@ -26,6 +27,14 @@ const notoDevanagari = Noto_Serif_Devanagari({
   display: "swap",
 });
 
+const mukta = Mukta({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mukta",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Sri Shakti Temple | Carrollton, TX — Pray. Celebrate. Serve. Belong.",
   description:
@@ -34,9 +43,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#BE1820",
+  themeColor: "#1E0404",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const dynamic = "force-dynamic";
@@ -55,7 +65,7 @@ export default async function RootLayout({
       lang={locale}
       data-reading-profile={readingProfile}
       data-script={isIndicLocale(locale) ? "indic" : "latin"}
-      className={`${playfair.variable} ${poppins.variable} ${notoDevanagari.variable}`}
+      className={`${playfair.variable} ${poppins.variable} ${notoDevanagari.variable} ${mukta.variable}`}
     >
       <body className="antialiased">
         <SiteShellChrome

@@ -14,35 +14,42 @@ export default async function AdminStudioPage() {
 
   if (!user || !isStaff) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-        <StaffOrFamilyLoginForm heading="Sevak Desk, Priest & Trustee Console" />
-        <p className="text-center text-xs text-[var(--text-muted)]">
-          Authorized temple staff (`SEVAK_DESK`, `PRIEST`, `TREASURER`, `BOARD_TRUSTEE`, `SUPER_ADMIN`) only.
-        </p>
-      </div>
+      <section className="sst-section sst-bg-cream">
+        <div className="ctr space-y-5">
+          <StaffOrFamilyLoginForm heading="Sevak Desk, Priest & Trustee Console" />
+          <p className="text-center text-sm text-[var(--textm)]">
+            Authorized temple staff (`SEVAK_DESK`, `PRIEST`, `TREASURER`, `BOARD_TRUSTEE`, `SUPER_ADMIN`) only.
+          </p>
+        </div>
+      </section>
     );
   }
 
   const workspace = await getAdminWorkspaceData();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-      <header className="space-y-1 border-b border-[var(--border-gold)] pb-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-[var(--crimson)]">
-          Unified Operational Control Room
-        </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold">
-          Sri Shakti Sevak Desk, Spotlight & Sankalp Studio
-        </h1>
-      </header>
+    <div>
+      <section className="page-banner">
+        <div className="ctr">
+          <div className="sec-head">
+            <p className="seyebrow">Unified Operational Control Room</p>
+            <h1 className="stitle">Sri Shakti Sevak Desk, Spotlight &amp; Sankalp Studio</h1>
+            <div className="gbar" />
+          </div>
+        </div>
+      </section>
 
-      <AdminSevakConsoleClient
-        staffName={user.fullName}
-        roles={user.roles}
-        pledges={workspace.pledges}
-        candidates={workspace.candidates}
-        sankalpSheet={workspace.sankalpSheet}
-      />
+      <section className="sst-section sst-bg-cream">
+        <div className="ctr">
+          <AdminSevakConsoleClient
+            staffName={user.fullName}
+            roles={user.roles}
+            pledges={workspace.pledges}
+            candidates={workspace.candidates}
+            sankalpSheet={workspace.sankalpSheet}
+          />
+        </div>
+      </section>
     </div>
   );
 }

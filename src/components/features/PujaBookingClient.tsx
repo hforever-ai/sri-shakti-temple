@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, ScrollText } from "lucide-react";
 
 interface Props {
   pujaSlug: string;
@@ -52,10 +51,11 @@ export function PujaBookingClient({ pujaSlug, pujaName, allowedModes }: Props) {
 
   if (bookingRef) {
     return (
-      <div className="rounded-xl bg-emerald-50 border border-emerald-300 p-5 text-center space-y-2">
-        <CheckCircle2 className="h-8 w-8 text-emerald-700 mx-auto" />
-        <h3 className="font-display text-xl font-bold text-emerald-950">Puja Request Sent to Pt. Suresh Acharya</h3>
-        <p className="text-sm text-emerald-900">
+      <div className="bg-[#DCFCE7] border border-[#86EFAC] p-6 text-center space-y-2">
+        <h3 className="font-display text-xl font-bold text-[#14532D]">
+          Puja Request Sent to Pt. Suresh Acharya ✓
+        </h3>
+        <p className="text-sm text-[#14532D]">
           Reference: <strong>{bookingRef}</strong> ({pujaName}). Panditji will confirm muhurtam via +1 (940) 344-1128.
         </p>
       </div>
@@ -63,20 +63,17 @@ export function PujaBookingClient({ pujaSlug, pujaName, allowedModes }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card-sacred p-5 space-y-3.5">
-      <h3 className="font-display text-xl font-bold text-[var(--crimson-dk)] flex items-center gap-2">
-        <ScrollText className="h-5 w-5" />
-        <span>Request {pujaName} with Head Priest</span>
+    <form onSubmit={handleSubmit} className="sst-card sst-card-tri p-6 space-y-4">
+      <h3 className="font-display text-xl font-bold text-[var(--crimson-d)]">
+        Request {pujaName} with Head Priest
       </h3>
-      {errorMsg && <div className="rounded-lg bg-red-100 px-3 py-2 text-xs text-red-900">{errorMsg}</div>}
+      {errorMsg && <div className="bg-red-100 border border-red-300 px-3 py-2 text-xs text-red-900">{errorMsg}</div>}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-semibold mb-1">Location Mode *</label>
-          <select
-            value={locationMode}
-            onChange={(e) => setLocationMode(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
-          >
+          <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+            Location Mode *
+          </label>
+          <select value={locationMode} onChange={(e) => setLocationMode(e.target.value)} className="sst-input">
             {allowedModes.map((m) => (
               <option key={m} value={m}>
                 {m.replace("_", " ")}
@@ -85,13 +82,15 @@ export function PujaBookingClient({ pujaSlug, pujaName, allowedModes }: Props) {
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold mb-1">Preferred Date & Time (CT) *</label>
+          <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+            Preferred Date &amp; Time (CT) *
+          </label>
           <input
             required
             type="datetime-local"
             value={requestedDate}
             onChange={(e) => setRequestedDate(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+            className="sst-input"
           />
         </div>
       </div>
@@ -102,19 +101,19 @@ export function PujaBookingClient({ pujaSlug, pujaName, allowedModes }: Props) {
           value={sankalpNames}
           onChange={(e) => setSankalpNames(e.target.value)}
           placeholder="Sankalp Family Names *"
-          className="rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+          className="sst-input"
         />
         <input
           value={gotra}
           onChange={(e) => setGotra(e.target.value)}
           placeholder="Gotra (optional)"
-          className="rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+          className="sst-input"
         />
         <input
           value={nakshatra}
           onChange={(e) => setNakshatra(e.target.value)}
           placeholder="Janma Nakshatra (optional)"
-          className="rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+          className="sst-input"
         />
       </div>
 
@@ -124,7 +123,7 @@ export function PujaBookingClient({ pujaSlug, pujaName, allowedModes }: Props) {
           value={homeAddress}
           onChange={(e) => setHomeAddress(e.target.value)}
           placeholder="DFW Home Address for Priest Visit *"
-          className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+          className="sst-input"
         />
       )}
 
@@ -133,15 +132,11 @@ export function PujaBookingClient({ pujaSlug, pujaName, allowedModes }: Props) {
         onChange={(e) => setSpecialNotes(e.target.value)}
         placeholder="Occasion details or phone number for Panditji callback..."
         rows={2}
-        className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2 text-sm"
+        className="sst-input"
       />
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="tap-target w-full rounded-full bg-[var(--crimson)] text-white font-bold py-3 text-sm"
-      >
-        {busy ? "Sending Request..." : "Submit Puja & Muhurtam Request"}
+      <button type="submit" disabled={busy} className="tap-target w-full btn-p">
+        {busy ? "Sending Request..." : "Submit Puja & Muhurtam Request →"}
       </button>
     </form>
   );

@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
 import { getRequestLocaleAndProfile } from "@/lib/i18n";
 import { getPujasAndSamagri } from "@/modules/worship-pujas/services/worship.service";
 
@@ -11,42 +10,70 @@ export default async function PujaSamagriPage() {
   const { pujas, firstSamagri } = await getPujasAndSamagri(locale);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-      <header className="space-y-2 border-b border-[var(--border-gold)] pb-5">
-        <span className="text-xs font-bold uppercase tracking-widest text-[var(--crimson)]">
-          Temple Samagri Readiness
-        </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold flex items-center gap-2">
-          <ShoppingBag className="h-7 w-7 text-[var(--crimson)]" />
-          <span>Puja Samagri Kits & Preparation Guide</span>
-        </h1>
-        <p className="text-sm text-[var(--text-muted)]">
-          Prepared kits can be picked up cleanly at the temple Sevak Desk before your scheduled puja or home Griha Pravesh.
-        </p>
-      </header>
-
-      <div className="card-sacred p-6 space-y-4">
-        <h2 className="font-display text-2xl font-bold">Core Sanctum Kit Items</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {firstSamagri.map((s) => (
-            <div key={s.id} className="rounded-xl bg-[var(--cream)] border border-[var(--border-gold)] p-4">
-              <div className="font-bold">{s.name}</div>
-              <div className="text-xs text-[var(--text-muted)] mt-1">
-                {s.quantity_label} · {s.in_puja_shop_kit ? "Included in Temple Ready Kit" : "Fresh produce / garland"}
-              </div>
-            </div>
-          ))}
+    <div>
+      <section className="page-banner">
+        <div className="ctr">
+          <div className="sec-head">
+            <p className="seyebrow">Temple Samagri Readiness</p>
+            <h1 className="stitle">Puja Samagri Kits &amp; Preparation Guide</h1>
+            <span className="stitle-h">पूजा सामग्री सूची एवं मंदिर भंडार</span>
+            <div className="gbar" />
+            <p className="sbody">
+              Prepared kits can be picked up cleanly at the temple Sevak Desk before your scheduled puja or home Griha Pravesh.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {pujas.map((p) => (
-          <Link key={p.id} href={`/pujas/${p.slug}`} className="card-sacred p-4 hover:border-[var(--crimson)]">
-            <div className="font-bold">{p.name}</div>
-            <div className="text-xs text-[var(--crimson)] mt-1">View Samagri & Request →</div>
-          </Link>
-        ))}
-      </div>
+      <section className="sst-section sst-bg-cream">
+        <div className="ctr space-y-10">
+          <div className="ppt-box-single">
+            <div className="ppt-box-head-single saffron-head">
+              <h3>Core Sanctum Kit Items</h3>
+            </div>
+            <table className="ppt-table-merged">
+              <thead>
+                <tr>
+                  <th>Sacred Material</th>
+                  <th>Quantity</th>
+                  <th>Availability</th>
+                </tr>
+              </thead>
+              <tbody>
+                {firstSamagri.map((s) => (
+                  <tr key={s.id}>
+                    <td className="font-semibold text-[var(--crimson-d)]">{s.name}</td>
+                    <td>{s.quantity_label}</td>
+                    <td className="text-[var(--textm)]">
+                      {s.in_puja_shop_kit ? "Included in Temple Ready Kit" : "Fresh produce / garland"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-display text-2xl font-bold text-[var(--crimson-d)]">
+              Checklists by Puja Service
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+              {pujas.map((p) => (
+                <Link
+                  key={p.id}
+                  href={`/pujas/${p.slug}`}
+                  className="sst-card sst-card-gold p-5 no-underline hover:border-[var(--crimson)]"
+                >
+                  <div className="font-display text-lg font-bold text-[var(--crimson-d)]">{p.name}</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--crimson)] mt-2">
+                    View Samagri &amp; Request →
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

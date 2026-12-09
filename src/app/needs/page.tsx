@@ -10,24 +10,35 @@ export default async function TempleNeedsPage() {
   const [dict, needs] = await Promise.all([getUiDictionary(locale), getTempleNeedsBoard(locale)]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-      <header className="space-y-2 border-b border-[var(--border-gold)] pb-5">
-        <span className="text-xs font-bold uppercase tracking-widest text-[var(--crimson)]">
-          Operational Seva · Two-Bucket System
-        </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text)]">
-          {t(dict, "nav.needs", "Temple Needs — Direct Funding & Fractional Drop-Offs")}
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-3xl">
-          Serve in the way that fits your family best: fund a <strong>Bucket 1</strong> money-equivalent item instantly to turn it <strong className="text-emerald-800">Green FULFILLED ✓</strong>, or reserve an easy fractional <strong>Bucket 2</strong> physical goods set (such as 12 Handwash Soaps instead of 36) to get your <strong>SST-XXXX</strong> drop-off pass.
-        </p>
-      </header>
+    <div>
+      <section className="page-banner">
+        <div className="ctr">
+          <div className="sec-head">
+            <p className="seyebrow">Operational Seva · Two-Bucket System</p>
+            <h1 className="stitle">
+              {t(dict, "nav.needs", "Temple Needs — Direct Funding & Fractional Drop-Offs")}
+            </h1>
+            <span className="stitle-h">मंदिर आवश्यकताएँ — दो सरल सेवा विकल्प</span>
+            <div className="gbar" />
+            <p className="sbody">
+              Serve in the way that fits your family best: fund a <strong>Bucket 1</strong> monetary item instantly to mark it{" "}
+              <strong className="text-[#14532D]">Green FULFILLED ✓</strong>, or claim an approachable fractional{" "}
+              <strong>Bucket 2</strong> physical goods set (such as 12 Handwash Soaps instead of 36) to receive your{" "}
+              <strong>SST-XXXX</strong> drop-off pass.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <TempleNeedsBoardClient
-        needs={needs}
-        bucket1Heading={t(dict, "needs.bucket1_title", "Bucket 1 · Instant Money")}
-        bucket2Heading={t(dict, "needs.bucket2_title", "Bucket 2 · Drop Goods (SST-ID)")}
-      />
+      <section className="sst-section sst-bg-cream">
+        <div className="ctr">
+          <TempleNeedsBoardClient
+            needs={needs}
+            bucket1Heading={t(dict, "needs.bucket1_title", "Bucket 1 · Instant Money")}
+            bucket2Heading={t(dict, "needs.bucket2_title", "Bucket 2 · Drop Goods (SST-ID)")}
+          />
+        </div>
+      </section>
     </div>
   );
 }

@@ -10,48 +10,44 @@ export default async function DeitiesDirectoryPage() {
   const deities = await getAllDeities(locale);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-      <header className="space-y-2 border-b border-[var(--border-gold)] pb-5">
-        <span className="text-xs font-bold uppercase tracking-widest text-[var(--crimson)]">
-          Sanatan Sanctum Architecture · Carrollton, TX
-        </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold">
-          All 14 Sacred Shrines at Sri Shakti Temple
-        </h1>
-        <p className="text-sm text-[var(--text-muted)] max-w-3xl">
-          Every shrine with authentic Mool Mantra in Devanagari & IAST, daily worship traditions, and festival schedule.
-        </p>
-      </header>
+    <div>
+      <section className="page-banner">
+        <div className="ctr">
+          <div className="sec-head">
+            <p className="seyebrow">Sanatan Sanctum Architecture · Carrollton, TX</p>
+            <h1 className="stitle">All 14 Sacred Shrines at Sri Shakti Temple</h1>
+            <span className="stitle-h">गर्भगृह के १४ पावन देवी-देवता</span>
+            <div className="gbar" />
+            <p className="sbody">
+              Every shrine with authentic Mool Mantra in Devanagari &amp; IAST, daily worship traditions, and festival schedule.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        {deities.map((d) => (
-          <Link
-            key={d.id}
-            href={`/deities/${d.slug}`}
-            className="card-sacred overflow-hidden group hover:border-[var(--crimson)] transition flex flex-col justify-between"
-          >
-            <div>
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={d.primary_image_url}
-                  alt={d.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div className="p-4 space-y-2">
-                <h2 className="font-display text-lg font-bold text-[var(--text)]">{d.name}</h2>
-                <div className="font-devanagari text-sm font-semibold text-[var(--crimson-dk)]">
-                  {d.mool_mantra_devanagari}
+      <section className="sst-section sst-bg-deities">
+        <div className="ctr">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {deities.map((d) => (
+              <Link key={d.id} href={`/deities/${d.slug}`} className="dp-card text-left">
+                <img src={d.primary_image_url} alt={d.name} className="dp-photo" />
+                <div className="space-y-2 flex-1 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <h2 className="font-display text-xl font-bold text-[var(--crimson-d)]">{d.name}</h2>
+                    <div className="font-devanagari text-base font-semibold text-[var(--saffron)]">
+                      {d.mool_mantra_devanagari}
+                    </div>
+                    <p className="text-sm text-[var(--textm)] leading-relaxed">{d.description}</p>
+                  </div>
+                  <div className="pt-3 border-t border-[var(--sand)] text-xs font-semibold uppercase tracking-wider text-[var(--crimson)]">
+                    Darshan, Mantra &amp; Sponsorship →
+                  </div>
                 </div>
-                <p className="text-xs text-[var(--text-muted)] line-clamp-2">{d.description}</p>
-              </div>
-            </div>
-            <div className="px-4 pb-4 text-xs font-bold text-[var(--crimson)]">
-              Darshan, Mantra & Sponsorship →
-            </div>
-          </Link>
-        ))}
-      </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, Flame, Flower2, Sparkles } from "lucide-react";
 import type { AartiStotra, LiveStreamState } from "@/modules/worship-pujas/models/worship.model";
 
 interface Props {
@@ -46,84 +45,83 @@ export function LiveDarshanInteractiveClient({ stream, stotras }: Props) {
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Video / Akhanda Jyoti Stage */}
-        <div className="lg:col-span-2 rounded-2xl border border-[var(--gold-b)] shadow-sm overflow-hidden bg-[var(--night)] text-[var(--cream)]">
-          <div className="aspect-video w-full bg-black relative overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Sanctum Stage */}
+        <div className="lg:col-span-8 border border-[var(--gold)] bg-[var(--night)] text-[var(--cream)] overflow-hidden">
+          <div className="min-h-[280px] sm:min-h-0 sm:aspect-video w-full bg-black relative overflow-hidden">
             {stream.stream_mode === "LIVE_BROADCAST" ? (
               <iframe
                 src={stream.embed_or_hls_url}
                 title="Sri Shakti Temple Live Darshan"
-                className="w-full h-full"
+                className="absolute inset-0 w-full h-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
             ) : (
-              <div className="relative w-full h-full">
+              <div className="absolute inset-0 w-full h-full">
                 <img
                   src={stream.poster_image_url ?? "/assets/sacred/aarti_thali.jpg"}
                   alt="Garbha Griha Akhanda Jyoti Sanctum"
-                  className="w-full h-full object-cover opacity-90"
+                  className="w-full h-full object-cover opacity-85"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--night)] via-transparent to-black/30 flex flex-col justify-between p-5">
-                  <div className="inline-flex items-center gap-2 self-start rounded-full bg-black/60 border border-[var(--gold-b)]/50 px-3.5 py-1.5 text-xs font-semibold text-[var(--gold-pale)]">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--gold-b)] animate-pulse" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--night)] via-[var(--night)]/70 to-black/45 flex flex-col justify-between p-4 sm:p-6">
+                  <div className="inline-flex items-center gap-2 self-start bg-black/75 border border-[var(--gold)]/60 px-3 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--gold-p)]">
+                    <span className="h-2 w-2 rounded-full bg-[var(--gold-b)] shrink-0" />
                     <span>Garbha Griha Akhanda Jyoti · Next Live Aarti 7:30 PM CT</span>
                   </div>
-                  <div className="text-white space-y-1 max-w-xl">
-                    <div className="font-display text-2xl font-bold text-[var(--gold-pale)]">
+                  <div className="text-white space-y-1.5 max-w-xl">
+                    <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--gold-p)]">
                       Maa Tripura Sundari Sanctum Darshan
                     </div>
-                    <p className="text-xs sm:text-sm text-[var(--cream)]/90">
-                      Offer a virtual diya, ring the bell, or chant along with the synchronized Aarti &amp; Hanuman Chalisa lyrics below.
+                    <p className="text-xs sm:text-sm text-[var(--cream)]/95">
+                      Offer a virtual diya, ring the brass mandir bell, or chant along with synchronized Aarti &amp; Hanuman Chalisa stotras below.
                     </p>
                   </div>
                 </div>
               </div>
             )}
           </div>
-          <div className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 bg-[var(--night)]">
+          <div className="p-5 flex flex-wrap items-center justify-between gap-4 bg-[var(--night)] border-t border-[var(--gold)]/30">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--crimson)] px-3 py-1 text-xs font-bold text-white">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="inline-block bg-[var(--crimson)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                 {stream.stream_mode.replace(/_/g, " ")}
               </span>
-              <p className="text-sm text-[var(--gold-pale)] mt-1">
-                Garbha Griha Darshan · 1507 W Hebron Pkwy, Carrollton, TX · Daily Aarti 9:30 AM & 7:30 PM CT
+              <p className="text-sm text-[var(--gold-p)] mt-1.5">
+                Garbha Griha Darshan · 1507 W Hebron Pkwy, Carrollton, TX · Daily Aarti 9:30 AM &amp; 7:30 PM CT
               </p>
             </div>
             <div className="text-right">
               <div className="text-2xl font-display font-bold text-[var(--gold-b)]">
                 {stream.totalOfferingsCount.toLocaleString("en-US")}
               </div>
-              <div className="text-xs text-[var(--cream)]/80">Online Virtual Offerings</div>
+              <div className="text-xs uppercase tracking-wider text-[var(--gold-p)]/75">Virtual Offerings Recorded</div>
             </div>
           </div>
         </div>
 
-        {/* Virtual Aarti Interaction Panel */}
-        <div className="card-sacred p-5 flex flex-col justify-between gap-4">
+        {/* Virtual Aarti Offering Plaque */}
+        <div className="lg:col-span-4 sst-card sst-card-gold p-6 flex flex-col justify-between gap-5">
           <div className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-[var(--crimson-dk)]">
+            <h2 className="font-display text-xl font-bold text-[var(--crimson-d)]">
               Offer Digital Aarti from Home
             </h2>
-            <p className="text-sm text-[var(--text-muted)]">
-              Light a virtual deepak, ring the brass mandir ghanta, or offer lotus pushpanjali to Maa Tripura Sundari.
+            <p className="text-sm text-[var(--textm)]">
+              Light a virtual deepak, ring the mandir ghanta, or offer lotus pushpanjali to Maa Tripura Sundari.
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input
                 value={devoteeName}
                 onChange={(e) => setDevoteeName(e.target.value)}
                 aria-label="Devotee Name"
                 placeholder="Your Name / Parivar"
-                className="rounded-xl border border-[var(--border-gold)] bg-[var(--cream)] px-3 py-2 text-sm"
+                className="sst-input"
               />
               <input
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 aria-label="City"
                 placeholder="City, TX"
-                className="rounded-xl border border-[var(--border-gold)] bg-[var(--cream)] px-3 py-2 text-sm"
+                className="sst-input"
               />
             </div>
 
@@ -132,50 +130,47 @@ export function LiveDarshanInteractiveClient({ stream, stotras }: Props) {
                 type="button"
                 disabled={busy}
                 onClick={() => offerVirtual("DIYA")}
-                className="tap-target rounded-xl border border-[var(--saffron)] bg-amber-50 p-3 flex flex-col items-center gap-1 text-xs font-bold text-[var(--crimson-dk)] hover:bg-[var(--saffron)] hover:text-white transition"
+                className="tap-target border border-[var(--saffron)] bg-[var(--warm)] p-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--crimson-d)] hover:bg-[var(--saffron)] hover:text-white transition cursor-pointer"
               >
-                <Flame className="h-5 w-5" />
-                <span>Light Diya</span>
+                🪔 Light Diya
               </button>
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => offerVirtual("BELL")}
-                className="tap-target rounded-xl border border-[var(--gold-b)] bg-yellow-50 p-3 flex flex-col items-center gap-1 text-xs font-bold text-[var(--night)] hover:bg-[var(--gold-b)] transition"
+                className="tap-target border border-[var(--gold)] bg-[#FFFBEB] p-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--text)] hover:bg-[var(--gold-b)] transition cursor-pointer"
               >
-                <Bell className="h-5 w-5" />
-                <span>Ring Bell</span>
+                🔔 Ring Bell
               </button>
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => offerVirtual("FLOWER")}
-                className="tap-target rounded-xl border border-[var(--crimson)]/40 bg-red-50 p-3 flex flex-col items-center gap-1 text-xs font-bold text-[var(--crimson)] hover:bg-[var(--crimson)] hover:text-white transition"
+                className="tap-target border border-[var(--crimson)] bg-[#FEF2F2] p-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--crimson-d)] hover:bg-[var(--crimson)] hover:text-white transition cursor-pointer"
               >
-                <Flower2 className="h-5 w-5" />
-                <span>Pushpanjali</span>
+                🪷 Flowers
               </button>
             </div>
 
             {feedback && (
-              <div className="rounded-xl bg-emerald-50 border border-emerald-300 px-3 py-2 text-xs font-semibold text-emerald-900 flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4" />
-                <span>{feedback}</span>
+              <div className="bg-[#DCFCE7] border border-[#86EFAC] px-3 py-2 text-xs font-semibold text-[#14532D]">
+                {feedback}
               </div>
             )}
           </div>
 
-          <div className="border-t border-[var(--border-gold)] pt-3 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <div className="border-t border-[var(--sand)] pt-4 space-y-2">
+            <div className="text-xs font-semibold uppercase tracking-widest text-[var(--saffron)]">
               Recent Devotee Offerings
             </div>
-            <ul className="space-y-1.5 max-h-40 overflow-y-auto text-xs">
+            <ul className="divide-y divide-[var(--sand)] max-h-48 overflow-y-auto text-sm">
               {stream.recentOfferings.map((o) => (
-                <li key={o.id} className="flex items-center justify-between rounded-lg bg-[var(--cream)] px-2.5 py-1.5">
-                  <span className="font-semibold text-[var(--text)]">
-                    {o.offering_type === "DIYA" ? "🪔" : o.offering_type === "BELL" ? "🔔" : "🪷"} {o.devotee_display_name}
+                <li key={o.id} className="flex items-center justify-between py-2">
+                  <span className="font-medium text-[var(--text)]">
+                    {o.offering_type === "DIYA" ? "🪔" : o.offering_type === "BELL" ? "🔔" : "🪷"}{" "}
+                    {o.devotee_display_name}
                   </span>
-                  <span className="text-[var(--text-muted)]">{o.city ?? "TX"}</span>
+                  <span className="text-xs text-[var(--textm)]">{o.city ?? "TX"}</span>
                 </li>
               ))}
             </ul>
@@ -183,20 +178,20 @@ export function LiveDarshanInteractiveClient({ stream, stotras }: Props) {
         </div>
       </div>
 
-      {/* Synchronized Aarti & Chalisa Lyrics Box */}
+      {/* Matte Sacred Sepia Aarti & Chalisa Lyrics Reader (ModernUI Knob 9 & 10) */}
       {currentStotra && (
-        <section className="card-sacred p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="sst-card sst-card-tri p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--sand)] pb-4">
             <div className="flex flex-wrap gap-2">
               {stotras.map((s) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => setSelectedStotraId(s.id)}
-                  className={`tap-target rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition ${
+                  className={`tap-target px-4 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wider border transition cursor-pointer ${
                     s.id === currentStotra.id
                       ? "bg-[var(--crimson)] text-white border-[var(--crimson)]"
-                      : "bg-white text-[var(--text)] border-[var(--border-gold)]"
+                      : "bg-white text-[var(--crimson-d)] border-[var(--sand)] hover:border-[var(--crimson)]"
                   }`}
                 >
                   {s.title}
@@ -204,12 +199,12 @@ export function LiveDarshanInteractiveClient({ stream, stotras }: Props) {
               ))}
             </div>
 
-            <div className="inline-flex rounded-full border border-[var(--border-gold)] bg-white p-1">
+            <div className="inline-flex border border-[var(--sand)] bg-white">
               <button
                 type="button"
                 onClick={() => setActiveScript("DEVANAGARI")}
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                  activeScript === "DEVANAGARI" ? "bg-[var(--night)] text-white" : "text-[var(--text-muted)]"
+                className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                  activeScript === "DEVANAGARI" ? "bg-[var(--night)] text-[var(--gold-p)]" : "text-[var(--textm)]"
                 }`}
               >
                 देवनागरी
@@ -217,16 +212,16 @@ export function LiveDarshanInteractiveClient({ stream, stotras }: Props) {
               <button
                 type="button"
                 onClick={() => setActiveScript("ROMAN")}
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                  activeScript === "ROMAN" ? "bg-[var(--night)] text-white" : "text-[var(--text-muted)]"
+                className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                  activeScript === "ROMAN" ? "bg-[var(--night)] text-[var(--gold-p)]" : "text-[var(--textm)]"
                 }`}
               >
-                English Transliteration
+                English IAST
               </button>
             </div>
           </div>
 
-          <pre className="whitespace-pre-wrap rounded-xl bg-[var(--cream)] border border-[var(--border-gold)] p-5 text-base sm:text-lg leading-loose font-devanagari text-[var(--text)]">
+          <pre className="whitespace-pre-wrap sacred-sepia-verse">
             {activeScript === "DEVANAGARI" ? currentStotra.script_devanagari : currentStotra.script_roman}
           </pre>
         </section>

@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound } from "lucide-react";
 
 export function StaffOrFamilyLoginForm({ heading }: { heading: string }) {
   const router = useRouter();
@@ -32,15 +31,12 @@ export function StaffOrFamilyLoginForm({ heading }: { heading: string }) {
   }
 
   return (
-    <div className="max-w-md mx-auto card-sacred p-6 space-y-4">
-      <div className="flex items-center gap-2 text-[var(--crimson-dk)]">
-        <KeyRound className="h-5 w-5" />
-        <h1 className="font-display text-2xl font-bold">{heading}</h1>
-      </div>
-      <p className="text-sm text-[var(--text-muted)]">
+    <div className="max-w-md mx-auto sst-card sst-card-tri p-7 space-y-4">
+      <h1 className="font-display text-2xl font-bold text-[var(--crimson-d)]">{heading}</h1>
+      <p className="text-sm text-[var(--textm)]">
         Sign in with your Sri Shakti Temple family or Sevak credentials.
       </p>
-      {errorMsg && <div className="rounded-lg bg-red-100 px-3 py-2 text-xs text-red-900">{errorMsg}</div>}
+      {errorMsg && <div className="bg-red-100 border border-red-300 px-3 py-2 text-xs text-red-900">{errorMsg}</div>}
       <form onSubmit={submitCredentials} className="space-y-3">
         <input
           required
@@ -48,7 +44,7 @@ export function StaffOrFamilyLoginForm({ heading }: { heading: string }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email address"
-          className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+          className="sst-input"
         />
         <input
           required
@@ -56,13 +52,9 @@ export function StaffOrFamilyLoginForm({ heading }: { heading: string }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
-          className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+          className="sst-input"
         />
-        <button
-          type="submit"
-          disabled={busy}
-          className="tap-target w-full rounded-full bg-[var(--crimson)] text-white font-bold py-3 text-sm"
-        >
+        <button type="submit" disabled={busy} className="tap-target w-full btn-p">
           {busy ? "Signing In..." : "Sign In Securely"}
         </button>
       </form>

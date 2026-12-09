@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, HeartHandshake, Sparkles } from "lucide-react";
 import { formatUsdFromCents } from "@/lib/format";
 import type {
   Bucket1DonationResult,
@@ -81,57 +80,53 @@ export function DonationCheckoutClient({
   }
 
   return (
-    <div className="card-sacred p-6 space-y-5">
-      <div className="space-y-1">
-        <h2 className="font-display text-2xl font-bold text-[var(--crimson-dk)]">
+    <div className="sst-card sst-card-tri p-6 sm:p-8 space-y-5">
+      <div className="space-y-1 border-b border-[var(--sand)] pb-4">
+        <h2 className="font-display text-2xl font-bold text-[var(--crimson-d)]">
           {enableSevaDatePicker ? "Sponsor a Sankalp Date & Seva" : "Sacred Offering & 501(c)(3) Checkout"}
         </h2>
-        <p className="text-sm text-[var(--text-muted)]">
-          Every contribution of $1,000+ cumulative automatically unlocks your Dedicated Patron Legacy Page. Tax EIN 93-4027594.
+        <p className="text-sm text-[var(--textm)]">
+          Every cumulative gift of $1,000+ automatically unlocks your family’s Dedicated Founding Patron Legacy Page. Federal EIN 93-4027594.
         </p>
       </div>
 
       {result ? (
-        <div className="rounded-xl bg-emerald-50 border border-emerald-300 p-5 space-y-3 text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 text-white px-3 py-1 text-xs font-bold">
-            <CheckCircle2 className="h-4 w-4" /> Sacred Seva Recorded · IRS Receipt Issued
+        <div className="bg-[#DCFCE7] border border-[#86EFAC] p-6 space-y-3 text-center">
+          <div className="inline-block bg-[#166534] text-white px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+            Sacred Seva Recorded · IRS Receipt Issued ✓
           </div>
-          <h3 className="font-display text-2xl font-bold text-emerald-950">
-            Thank you for offering {formatUsdFromCents(result.amountCents)}
+          <h3 className="font-display text-2xl font-bold text-[#14532D]">
+            Dhanyavaad for offering {formatUsdFromCents(result.amountCents)}
           </h3>
-          <p className="text-sm text-emerald-900">
+          <p className="text-sm text-[#14532D]">
             Donation Ref: <strong>{result.donationRef}</strong> · 501(c)(3) Receipt:{" "}
             <strong>{result.receiptNumber}</strong>
           </p>
           {result.patronUnlockedSlug && (
-            <div className="pt-1">
-              <Link
-                href={`/patrons/${result.patronUnlockedSlug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--gold-b)] text-[var(--night)] px-5 py-2.5 text-sm font-bold"
-              >
-                <Sparkles className="h-4 w-4" /> Open Your Dedicated Patron Legacy Page →
+            <div className="pt-2">
+              <Link href={`/patrons/${result.patronUnlockedSlug}`} className="dd-cta">
+                Open Your Dedicated Patron Legacy Page →
               </Link>
             </div>
           )}
-          <button
-            type="button"
-            onClick={() => setResult(null)}
-            className="text-xs font-semibold text-emerald-800 underline"
-          >
-            Make another offering
-          </button>
+          <div>
+            <button
+              type="button"
+              onClick={() => setResult(null)}
+              className="text-xs font-semibold uppercase tracking-wider text-[#14532D] underline cursor-pointer"
+            >
+              Make Another Offering
+            </button>
+          </div>
         </div>
       ) : (
-        <form onSubmit={handleDonate} className="space-y-4">
+        <form onSubmit={handleDonate} className="space-y-5">
           {errorMsg && (
-            <div className="rounded-xl bg-red-100 border border-red-300 px-3 py-2 text-sm text-red-900">
-              {errorMsg}
-            </div>
+            <div className="bg-red-100 border border-red-300 px-3 py-2 text-sm text-red-900">{errorMsg}</div>
           )}
 
-          {/* Quick-Select Sacred Giving Ladder */}
           <div>
-            <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)] mb-2">
+            <div className="text-xs font-semibold uppercase tracking-widest text-[var(--saffron)] mb-2">
               Quick-Select Sacred Tiers
             </div>
             <div className="flex flex-wrap gap-2">
@@ -142,10 +137,10 @@ export function DonationCheckoutClient({
                     key={tier.id}
                     type="button"
                     onClick={() => setAmountDollars(String(tier.amount_cents / 100))}
-                    className={`tap-target rounded-full px-3.5 py-2 text-xs font-bold border transition ${
+                    className={`tap-target px-3.5 py-2 text-xs font-semibold border transition cursor-pointer ${
                       selected
                         ? "bg-[var(--crimson)] text-white border-[var(--crimson)]"
-                        : "bg-[var(--cream)] text-[var(--text)] border-[var(--border-gold)] hover:border-[var(--crimson)]"
+                        : "bg-[var(--cream)] text-[var(--crimson-d)] border-[var(--sand)] hover:border-[var(--crimson)]"
                     }`}
                   >
                     {formatUsdFromCents(tier.amount_cents)} · {tier.name.split("—")[0].split("(")[0].trim()}
@@ -155,9 +150,11 @@ export function DonationCheckoutClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold mb-1">Offering Amount (USD) *</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                Offering Amount (USD) *
+              </label>
               <input
                 required
                 type="number"
@@ -165,15 +162,17 @@ export function DonationCheckoutClient({
                 step="1"
                 value={amountDollars}
                 onChange={(e) => setAmountDollars(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm font-bold"
+                className="sst-input font-semibold"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1">Designated Temple Fund *</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                Designated Temple Fund *
+              </label>
               <select
                 value={fundSlug}
                 onChange={(e) => setFundSlug(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+                className="sst-input"
               >
                 {funds.map((f) => (
                   <option key={f.id} value={f.slug}>
@@ -185,14 +184,12 @@ export function DonationCheckoutClient({
           </div>
 
           {enableSevaDatePicker && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-[var(--cream-warm)]/60 p-3 border border-[var(--border-gold)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[var(--warm)] p-4 border border-[var(--sand)]">
               <div>
-                <label className="block text-xs font-semibold mb-1">Daily / Weekly Seva Type</label>
-                <select
-                  value={sevaType}
-                  onChange={(e) => setSevaType(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2 text-sm"
-                >
+                <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                  Daily / Weekly Seva Type
+                </label>
+                <select value={sevaType} onChange={(e) => setSevaType(e.target.value)} className="sst-input">
                   <option value="DAILY_CHANDI_PATH">Daily Chandi Path Sankalp ($51)</option>
                   <option value="DAILY_FLOWER_SHRINGAR">All-Shrine Flower Shringar ($101)</option>
                   <option value="MONTHLY_AKHANDA_JYOTI">Monthly Akhanda Jyoti Ghee ($151)</option>
@@ -200,57 +197,67 @@ export function DonationCheckoutClient({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1">Auspicious Sankalp Date</label>
+                <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                  Auspicious Sankalp Date
+                </label>
                 <input
                   type="date"
                   value={sevaDate}
                   onChange={(e) => setSevaDate(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2 text-sm"
+                  className="sst-input"
                 />
               </div>
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold mb-1">Devotee / Family Name *</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                Devotee / Family Name *
+              </label>
               <input
                 required
                 value={donorName}
                 onChange={(e) => setDonorName(e.target.value)}
                 placeholder="e.g., Sharma Parivar"
-                className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+                className="sst-input"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1">Email (for IRS Receipt) *</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                Email (for IRS Receipt) *
+              </label>
               <input
                 required
                 type="email"
                 value={donorEmail}
                 onChange={(e) => setDonorEmail(e.target.value)}
                 placeholder="family@example.com"
-                className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+                className="sst-input"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1">Gotra (Optional for Sankalp)</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                Gotra (Optional for Sankalp)
+              </label>
               <input
                 value={sankalpGotra}
                 onChange={(e) => setSankalpGotra(e.target.value)}
                 placeholder="e.g., Bharadwaj"
-                className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+                className="sst-input"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
             <div>
-              <label className="block text-xs font-semibold mb-1">Payment Rail</label>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--textm)] mb-1">
+                Payment Rail
+              </label>
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border-gold)] bg-white px-3 py-2.5 text-sm"
+                className="sst-input"
               >
                 <option value="STRIPE_CARD">Card / Apple Pay / Google Pay</option>
                 <option value="ZEFFY">0%-Fee Zeffy Direct</option>
@@ -258,24 +265,21 @@ export function DonationCheckoutClient({
                 <option value="CHECK">Check / DAF / Employer Match</option>
               </select>
             </div>
-            <label className="flex items-center gap-2 text-xs text-[var(--text-muted)] pt-4 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-[var(--textm)] pt-4 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
-                className="h-4 w-4 rounded"
+                className="h-4 w-4"
               />
               <span>Donate Anonymously on Public Donor Rolls</span>
             </label>
           </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="tap-target w-full rounded-full bg-[var(--crimson)] text-white font-bold py-3.5 text-sm hover:bg-[var(--crimson-dk)] transition inline-flex items-center justify-center gap-2"
-          >
-            <HeartHandshake className="h-4 w-4" />
-            <span>{submitting ? "Recording Sankalp..." : `Offer $${amountDollars || 0} with Instant 501(c)(3) Receipt`}</span>
+          <button type="submit" disabled={submitting} className="tap-target w-full btn-p">
+            {submitting
+              ? "Recording Sankalp..."
+              : `Offer $${amountDollars || 0} with Instant 501(c)(3) Receipt →`}
           </button>
         </form>
       )}

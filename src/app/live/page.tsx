@@ -13,17 +13,25 @@ export default async function LiveDarshanPage() {
   ]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-      <header className="space-y-1 border-b border-[var(--border-gold)] pb-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-[var(--crimson)]">
-          Garbha Griha Broadcast & E-Aarti
-        </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold">
-          {t(dict, "nav.live", "Live Darshan, Virtual Diya & Daily Aarti Lyrics")}
-        </h1>
-      </header>
+    <div>
+      <section className="page-banner">
+        <div className="ctr">
+          <div className="sec-head">
+            <p className="seyebrow">Garbha Griha Broadcast &amp; E-Aarti</p>
+            <h1 className="stitle">
+              {t(dict, "nav.live", "Live Darshan, Virtual Diya & Daily Aarti Lyrics")}
+            </h1>
+            <span className="stitle-h">प्रत्यक्ष दर्शन, दीप अर्पण एवं दैनिक आरती</span>
+            <div className="gbar" />
+          </div>
+        </div>
+      </section>
 
-      <LiveDarshanInteractiveClient stream={live.stream} stotras={live.stotras} />
+      <section className="sst-section sst-bg-cream">
+        <div className="ctr">
+          <LiveDarshanInteractiveClient stream={live.stream} stotras={live.stotras} />
+        </div>
+      </section>
     </div>
   );
 }

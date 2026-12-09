@@ -1,22 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  /* Authentic Sri Shakti Temple Brand Palette (Preserved 100%) */
+  /* Exact 19 Brand Variables from srishaktitemple.org (100% Verbatim) */
   --night: #1E0404;
+  --night2: #280606;
+  --night3: #320A0A;
   --crimson: #BE1820;
-  --crimson-dk: #8C0F16;
+  --crimson-d: #820E14;
+  --crimson-l: #E02830;
   --saffron: #D07018;
-  --saffron-lt: #EA9838;
+  --saffron-l: #F09028;
+  --gold: #C8A010;
   --gold-b: #ECC030;
-  --gold-pale: #F7E092;
+  --gold-p: #F8E4A0;
   --purple: #601888;
-  --purple-dk: #450F63;
+  --purple-l: #7820A8;
   --cream: #FFF8F0;
-  --cream-warm: #FEF1DC;
-  --surface: #FFFFFF;
+  --warm: #FEF0DB;
+  --sand: #F0E0C2;
   --text: #1A0606;
-  --text-muted: #5C3A3A;
-  --border-gold: rgba(208, 112, 24, 0.25);
+  --textm: #5C3020;
+  --tlight: rgba(90, 20, 8, 0.8);
+
+  /* Compatibility Aliases */
+  --crimson-dk: var(--crimson-d);
+  --saffron-lt: var(--saffron-l);
+  --gold-pale: var(--gold-p);
+  --cream-warm: var(--warm);
+  --text-muted: var(--textm);
+  --border-gold: var(--sand);
+  --surface: #FFFFFF;
 
   /* Semantic Status Colors */
   --status-open: #166534;
@@ -26,30 +39,36 @@
   --status-need: #991B1B;
   --status-need-bg: #FEE2E2;
 
-  /* Reading / Typography Rhythm */
+  /* Reading / Typography Stack */
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
   --font-devanagari: var(--font-noto-devanagari), "Noto Serif Devanagari", serif;
-  --leading-base: 1.55;
-  --text-scale: 1;
-}
-
-html[data-reading-profile="elder-darshan"] {
-  --text-scale: 1.18;
-  font-size: 18px;
-}
-
-html[data-script="indic"] {
+  --font-devanagari-ui: var(--font-mukta), "Mukta", var(--font-noto-devanagari), sans-serif;
   --leading-base: 1.72;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+html[data-reading-profile="elder-darshan"] {
+  font-size: 18.5px;
+  --leading-base: 1.9;
+}
+
+html[data-script="indic"] {
+  --leading-base: 1.85;
+}
+
 body {
-  background-color: var(--cream);
-  color: var(--text);
   font-family: var(--font-sans);
+  font-size: 16px;
   line-height: var(--leading-base);
+  color: var(--text);
+  background-color: var(--cream);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* W3C ILREQ Indic Script Legibility Guardrail */
@@ -61,16 +80,161 @@ body {
 [lang="bn"],
 [lang="ta"],
 .font-devanagari {
-  font-family: var(--font-devanagari), var(--font-sans);
+  font-family: var(--font-devanagari), var(--font-devanagari-ui), var(--font-sans);
   letter-spacing: normal !important;
-  line-height: 1.72;
+  line-height: 1.85;
+}
+
+[lang="hi"] button,
+[lang="hi"] nav,
+[lang="hi"] input,
+[lang="hi"] select {
+  font-family: var(--font-devanagari-ui), var(--font-sans);
+  letter-spacing: normal !important;
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-/* Band 0 Smooth Ticker Animation (respects reduced motion) */
+/* Core Human Container & Section System (srishaktitemple.org) */
+.ctr {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.sst-section {
+  padding: 4.75rem 0;
+}
+
+@media (max-width: 768px) {
+  .sst-section {
+    padding: 3.25rem 0;
+  }
+}
+
+.sst-bg-cream {
+  background: var(--cream);
+}
+
+.sst-bg-warm {
+  background: var(--warm);
+}
+
+.sst-bg-ivory {
+  background: #FEF8EC;
+}
+
+.sst-bg-deities {
+  background: linear-gradient(160deg, #FDF6E9 0%, #FBEFDA 100%);
+}
+
+.sst-bg-maroon {
+  background: linear-gradient(135deg, #3A0808 0%, #5E1410 50%, #3A0808 100%);
+  color: #ffffff;
+}
+
+.sec-head {
+  max-width: 760px;
+}
+
+.sec-head.ctrd {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.seyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 0.55rem;
+  position: relative;
+  display: inline-block;
+  padding-left: 2.5rem;
+}
+
+.seyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.9rem;
+  height: 1px;
+  background: var(--saffron);
+  opacity: 0.65;
+}
+
+.sec-head.ctrd .seyebrow {
+  padding-left: 0;
+}
+
+.sec-head.ctrd .seyebrow::before {
+  display: none;
+}
+
+.stitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+  font-weight: 700;
+  color: var(--crimson-d);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+}
+
+.stitle-h {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1rem, 1.9vw, 1.2rem);
+  font-weight: 400;
+  color: var(--saffron);
+  display: block;
+  margin-bottom: 0.25rem;
+  letter-spacing: normal !important;
+  line-height: 1.7;
+}
+
+.gbar {
+  width: 52px;
+  height: 3px;
+  background: linear-gradient(to right, var(--gold), var(--saffron));
+  margin: 1.1rem 0 1.25rem;
+  border-radius: 2px;
+}
+
+.sec-head.ctrd .gbar {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sbody {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--textm);
+  line-height: 1.8;
+  max-width: 680px;
+}
+
+.sec-head.ctrd .sbody {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-banner {
+  background: linear-gradient(180deg, #FEF0DB 0%, #FFF8F0 100%);
+  border-bottom: 1px solid var(--sand);
+  padding: 2.75rem 0 2.25rem;
+}
+
+/* Pulse Ticker & Top Maroon Navbar (verbatim srishaktitemple.org) */
+.sst-pulse-bar {
+  background: #140202;
+  border-bottom: 1px solid rgba(200, 160, 16, 0.18);
+  color: var(--gold-p);
+}
+
 @keyframes sst-marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -79,7 +243,7 @@ body {
 .sst-ticker-track {
   display: flex;
   width: max-content;
-  animation: sst-marquee 42s linear infinite;
+  animation: sst-marquee 44s linear infinite;
 }
 
 .sst-ticker-wrap:hover .sst-ticker-track,
@@ -87,10 +251,834 @@ body {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sst-ticker-track {
-    animation: none;
+.sst-topnav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 68px;
+  background: rgba(30, 5, 5, 0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(200, 160, 16, 0.24);
+}
+
+.nav-om {
+  height: 40px;
+  width: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(236, 192, 48, 0.6));
+}
+
+.nav-brand {
+  font-family: var(--font-devanagari);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  letter-spacing: normal !important;
+}
+
+.nav-brand span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-b);
+  margin-top: 2px;
+}
+
+.navlinks a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 228, 160, 0.82);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.navlinks a:hover,
+.navlinks a.is-active {
+  color: var(--gold-b);
+}
+
+.nav-donate {
+  background: var(--crimson) !important;
+  color: #ffffff !important;
+  padding: 0.48rem 1.15rem;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s !important;
+}
+
+.nav-donate:hover {
+  background: var(--crimson-l) !important;
+  color: #ffffff !important;
+}
+
+.lang-btn {
+  background: rgba(30, 5, 5, 0.9);
+  border: 1px solid rgba(236, 192, 48, 0.45);
+  color: var(--gold-b);
+  padding: 0.34rem 0.75rem;
+  font-size: 0.8rem;
+  font-family: var(--font-devanagari-ui), var(--font-sans);
+  cursor: pointer;
+  letter-spacing: normal !important;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-btn:hover {
+  background: rgba(236, 192, 48, 0.15);
+}
+
+@media (max-width: 480px) {
+  .nav-brand {
+    font-size: 1.15rem;
   }
+  .nav-brand span {
+    font-size: 0.6rem;
+    letter-spacing: 0.09em;
+  }
+  .lang-btn {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* HERO SANCTUARY (1:1 srishaktitemple.org) */
+#hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 70%, #4A0C0C 0%, #1E0404 60%);
+  text-align: center;
+  padding: 2.75rem 1.25rem 2.5rem;
+}
+
+.yantra-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.yantra-bg svg {
+  width: min(680px, 92vw);
+  height: min(680px, 92vw);
+}
+
+.ya {
+  animation: ya-breathe 4s ease-in-out infinite;
+}
+
+.yb {
+  animation: ya-breathe 4s ease-in-out 1.5s infinite;
+}
+
+@keyframes ya-breathe {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.jyoti-wrap {
+  position: relative;
+  width: 240px;
+  height: 174px;
+  margin: 0.35rem auto 0.65rem;
+  flex-shrink: 0;
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 55%, transparent 100%);
+}
+
+.diya-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.fl-outer { animation: fl-a 1.7s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.fl-mid { animation: fl-b 1.15s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.fl-core { animation: fl-c 0.85s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.fl-halo { animation: halo-p 2.4s ease-in-out infinite; transform-origin: center; }
+.ray-l { animation: ray-p 3s ease-in-out infinite; transform-origin: center; }
+.ray-r { animation: ray-p 3s ease-in-out 0.5s infinite; transform-origin: center; }
+.spark1 { animation: spk 3.4s ease-out infinite; opacity: 0; }
+.spark2 { animation: spk 3.4s ease-out 1.3s infinite; opacity: 0; }
+.spark3 { animation: spk 3.4s ease-out 2.4s infinite; opacity: 0; }
+
+@keyframes fl-a {
+  from { transform: scaleX(1) scaleY(1) skewX(-3deg); }
+  to { transform: scaleX(0.87) scaleY(1.1) skewX(4deg); }
+}
+@keyframes fl-b {
+  from { transform: scaleX(1) scaleY(1) skewX(-2deg); }
+  to { transform: scaleX(0.9) scaleY(1.07) skewX(3deg); }
+}
+@keyframes fl-c {
+  from { transform: scaleX(1) scaleY(0.99) skewX(-1.5deg); }
+  to { transform: scaleX(0.93) scaleY(1.04) skewX(2deg); }
+}
+@keyframes halo-p {
+  0%, 100% { opacity: 0.68; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+@keyframes ray-p {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+@keyframes spk {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  15% { opacity: 0.95; }
+  55% { opacity: 0.4; transform: translate(-5px, -22px) scale(0.6); }
+  100% { opacity: 0; transform: translate(-9px, -40px) scale(0.15); }
+}
+
+.hero-trio {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.deity-trio-grid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.25rem;
+  flex-wrap: wrap;
+}
+
+.deity-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  filter: drop-shadow(0 0 14px rgba(236, 192, 48, 0.28)) drop-shadow(0 0 36px rgba(200, 80, 20, 0.22));
+  text-decoration: none;
+}
+
+.deity-frame {
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  background: transparent;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.deity-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 32%,
+    transparent 28%,
+    rgba(58, 8, 8, 0.18) 44%,
+    rgba(40, 6, 6, 0.6) 61%,
+    rgba(30, 4, 4, 0.88) 76%,
+    #1e0404 94%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.deity-frame.side {
+  width: 118px;
+  height: 198px;
+}
+
+.deity-frame.center {
+  width: 142px;
+  height: 242px;
+}
+
+.deity-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  mix-blend-mode: lighten;
+}
+
+.deity-label {
+  font-family: var(--font-devanagari);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-b);
+  text-align: center;
+  letter-spacing: normal !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.deity-label-e {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-p);
+  text-align: center;
+  max-width: 240px;
+  line-height: 1.35;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.shloka-top {
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.88rem, 1.3vw, 1.05rem);
+  color: rgba(248, 228, 160, 0.88);
+  line-height: 2.05;
+  letter-spacing: normal !important;
+  text-align: center;
+}
+
+.jai {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  color: var(--gold-b);
+  text-shadow: 0 0 30px rgba(236, 192, 48, 0.7), 0 0 60px rgba(236, 192, 48, 0.3);
+  letter-spacing: normal !important;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.45rem);
+  font-weight: 700;
+  color: #FFE9B0;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  margin: 0.35rem auto 0.3rem;
+  text-shadow: 0 2px 24px rgba(255, 150, 40, 0.35);
+}
+
+.hero-tagline span {
+  color: var(--gold-b);
+}
+
+.hero-sub {
+  font-size: clamp(0.78rem, 1.4vw, 0.92rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 220, 170, 0.76);
+  margin-bottom: 1.45rem;
+}
+
+.btn-p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--crimson);
+  color: #ffffff;
+  padding: 0.85rem 1.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-p:hover {
+  background: var(--crimson-l);
+  transform: translateY(-2px);
+}
+
+.btn-p:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-o {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--gold-p);
+  padding: 0.85rem 1.85rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid rgba(200, 160, 16, 0.45);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-o:hover {
+  border-color: var(--gold-b);
+  color: var(--gold-b);
+  transform: translateY(-2px);
+}
+
+.btn-o-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--crimson-d);
+  padding: 0.75rem 1.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--sand);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-o-dark:hover {
+  border-color: var(--crimson);
+  background: var(--warm);
+}
+
+/* Timings Strip */
+.timings-strip {
+  background: var(--night2);
+  border-top: 1px solid rgba(200, 160, 16, 0.22);
+  border-bottom: 1px solid rgba(200, 160, 16, 0.22);
+  padding: 0.95rem 1.25rem;
+}
+
+.ts-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .ts-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ts-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ts-item {
+  text-align: center;
+}
+
+.ts-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.ts-time {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Architectural Cards (Verbatim srishaktitemple.org sharp corners + 3px accent bar) */
+.sst-card,
+.card-sacred {
+  background: #ffffff;
+  border: 1px solid var(--sand);
+  border-top: 3px solid var(--crimson);
+  border-radius: 0;
+  box-shadow: 0 2px 10px rgba(190, 24, 32, 0.045);
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.sst-card-saffron {
+  border-top-color: var(--saffron);
+}
+
+.sst-card-gold {
+  border-top-color: var(--gold);
+}
+
+.sst-card-tri {
+  position: relative;
+}
+
+.sst-card-tri::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--crimson), var(--saffron), var(--gold));
+}
+
+.voice-plaque {
+  background: #ffffff;
+  border: 1px solid var(--sand);
+  border-left: 4px solid var(--gold);
+  padding: 1.75rem 1.75rem 1.5rem;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(190, 24, 32, 0.045);
+}
+
+.voice-plaque::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.2rem;
+  right: 1rem;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(200, 160, 16, 0.16);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Merged Tables (.ppt-box-single & .ppt-table-merged from srishaktitemple.org) */
+.ppt-box-single {
+  background: #ffffff;
+  border: 1px solid var(--sand);
+  box-shadow: 0 3px 16px rgba(190, 24, 32, 0.06);
+  overflow: hidden;
+}
+
+.ppt-box-head-single {
+  background: linear-gradient(135deg, var(--crimson-d), var(--crimson));
+  padding: 1rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ppt-box-head-single.saffron-head {
+  background: linear-gradient(135deg, #8A4008, var(--saffron));
+}
+
+.ppt-box-head-single h4,
+.ppt-box-head-single h3 {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ppt-table-merged {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ppt-table-merged thead tr {
+  background: rgba(190, 24, 32, 0.055);
+  border-bottom: 2px solid rgba(190, 24, 32, 0.16);
+}
+
+.ppt-table-merged th {
+  padding: 0.75rem 1.15rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson-d);
+  font-weight: 600;
+  text-align: left;
+}
+
+.ppt-table-merged tbody tr {
+  border-bottom: 1px solid rgba(190, 24, 32, 0.08);
+}
+
+.ppt-table-merged tbody tr:last-child {
+  border-bottom: none;
+}
+
+.ppt-table-merged tbody tr:nth-child(even) {
+  background: rgba(190, 24, 32, 0.018);
+}
+
+.ppt-table-merged tbody tr:hover {
+  background: rgba(200, 160, 16, 0.06);
+}
+
+.ppt-table-merged td {
+  padding: 0.8rem 1.15rem;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+/* Dollar Day & Tamrapatra Maroon Callout (verbatim srishaktitemple.org) */
+.dollar-day {
+  background: linear-gradient(135deg, #3A0808 0%, #5E1410 55%, #3A0808 100%);
+  border: 1px solid rgba(236, 192, 48, 0.28);
+  padding: 2.5rem 2.25rem;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.dollar-day::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 160, 50, 0.18), transparent 65%);
+  pointer-events: none;
+}
+
+.dd-amt {
+  display: inline-block;
+  background: rgba(236, 192, 48, 0.1);
+  border: 1.5px solid rgba(236, 192, 48, 0.42);
+  color: var(--gold-b);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 0.55rem 1.25rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.dd-amt:hover {
+  background: rgba(236, 192, 48, 0.22);
+  transform: translateY(-2px);
+}
+
+.dd-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--gold), var(--gold-b));
+  color: #3A0808;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  text-decoration: none;
+  border-radius: 0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dd-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(236, 192, 48, 0.35);
+}
+
+/* Deities Grid Cards (verbatim .dp-card + full unwrapped names) */
+.deity-panth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.15rem;
+}
+
+.dp-card {
+  background: #ffffff;
+  border: 1px solid var(--sand);
+  padding: 1.1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.dp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--gold), var(--saffron));
+}
+
+.dp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(190, 24, 32, 0.1);
+}
+
+.dp-photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: top center;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--sand);
+}
+
+.dp-e {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--crimson-d);
+  line-height: 1.4;
+  margin-bottom: 0.2rem;
+}
+
+.dp-h {
+  font-family: var(--font-devanagari);
+  font-size: 0.88rem;
+  color: var(--textm);
+  line-height: 1.6;
+  letter-spacing: normal !important;
+}
+
+/* Annual Events Timeline Rows */
+.aev-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(190, 24, 32, 0.1);
+  border-left: 3px solid var(--crimson);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.aev-row:hover {
+  background: #ffffff;
+}
+
+.aev-row.aev-next {
+  border-left-color: var(--gold-b);
+  background: #ffffff;
+}
+
+/* Sacred Sepia / Bhojpatra Reader Surface (ModernUI Knob 9) */
+.sacred-sepia-verse {
+  background: #F4ECD8;
+  border: 1px solid #D8C8A8;
+  border-left: 4px solid var(--gold);
+  color: #2C221E;
+  font-family: var(--font-devanagari), var(--font-devanagari-ui), serif;
+  font-size: clamp(1.125rem, 1.5vw, 1.35rem);
+  line-height: 2.0;
+  letter-spacing: normal !important;
+  padding: 1.5rem;
+}
+
+/* Notes Callout (verbatim .puja-notes) */
+.puja-notes {
+  background: rgba(200, 160, 16, 0.06);
+  border: 1px solid rgba(200, 160, 16, 0.3);
+  border-left: 4px solid var(--gold);
+  padding: 1.5rem 1.75rem;
+}
+
+/* Offerings CTA link (verbatim .off-cta) */
+.off-cta {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(190, 24, 32, 0.35);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.off-cta:hover {
+  color: var(--crimson-l);
+  border-color: var(--crimson-l);
+}
+
+/* Clean Architectural Inputs */
+.sst-input {
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid #D8C5A3;
+  background: #ffffff;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.sst-input:focus {
+  outline: none;
+  border-color: var(--crimson);
+}
+
+@media (max-width: 768px) {
+  .sst-input {
+    font-size: max(16px, 1rem) !important;
+  }
+}
+
+/* Footer (verbatim srishaktitemple.org L322-340) */
+.sst-footer {
+  background: var(--night);
+  color: var(--cream);
+  padding: 3.75rem 0 2.5rem;
+  border-top: 1px solid rgba(200, 160, 16, 0.24);
+}
+
+.f-om {
+  height: 52px;
+  width: 52px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(236, 192, 48, 0.5));
+}
+
+.f-name {
+  font-family: var(--font-devanagari);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: normal !important;
+}
+
+.f-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.f-timings {
+  background: rgba(200, 160, 16, 0.1);
+  border: 1px solid rgba(200, 160, 16, 0.22);
+  padding: 0.95rem 1.1rem;
+}
+
+.f-head {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
 }
 
 /* Accessible >= 44px hit targets */
@@ -99,10 +1087,19 @@ body {
   min-width: 44px;
 }
 
-/* Subtle Temple Mandala Surface Border */
-.card-sacred {
-  background: var(--surface);
-  border: 1px solid var(--border-gold);
-  border-radius: 1rem;
-  box-shadow: 0 2px 10px rgba(30, 4, 4, 0.04);
+@media (prefers-reduced-motion: reduce) {
+  .sst-ticker-track,
+  .fl-outer,
+  .fl-mid,
+  .fl-core,
+  .fl-halo,
+  .ray-l,
+  .ray-r,
+  .spark1,
+  .spark2,
+  .spark3,
+  .ya,
+  .yb {
+    animation: none;
+  }
 }
