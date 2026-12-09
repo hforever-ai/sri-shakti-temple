@@ -12,3 +12,7 @@ playwright/.cache/
 __pycache__/
 *.pyc
 artifacts_verify/
+next-env.d.ts
+*.zip
+/assets/
+/daan_yojana/
